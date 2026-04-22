@@ -1,0 +1,1215 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PA TI 🐈</title>
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐈</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Lato:wght@300;400&display=swap" />
+
+  <style>
+    /* ============================================================
+       VARIABLES & RESET
+    ============================================================ */
+    :root {
+      --rosa: #f9a8c9;
+      --rosa-deep: #e8739b;
+      --crema: #fff5f7;
+      --melocoton: #ffd6d6;
+      --lila: #d4a5c9;
+      --cafe: #6b3f5e;
+      --blanco: #ffffff;
+      --sombra: rgba(232, 115, 155, 0.2);
+      --grad: linear-gradient(135deg, #ffeaf0 0%, #ffd6e7 40%, #f9c6e0 100%);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--grad);
+      background-attachment: fixed;
+      font-family: 'Lato', sans-serif;
+      font-weight: 300;
+      color: var(--cafe);
+      overflow-x: hidden;
+    }
+
+    /* ============================================================
+       CANVAS FONDO
+    ============================================================ */
+    #hearts-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ============================================================
+       SECCIONES BASE
+    ============================================================ */
+    section {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 1.5rem;
+      text-align: center;
+    }
+
+    /* ============================================================
+       SECCIÓN 1 — INTRO
+    ============================================================ */
+    #intro .capybara-hero {
+      font-size: clamp(5rem, 14vw, 9rem);
+      animation: floatBounce 3s ease-in-out infinite;
+      filter: drop-shadow(0 8px 24px rgba(232, 115, 155, .35));
+      margin-bottom: 1rem;
+      cursor: pointer;
+      display: block;
+    }
+
+    #intro .intro-title {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: clamp(2rem, 6vw, 4rem);
+      line-height: 1.2;
+      margin-bottom: .8rem;
+      opacity: 0;
+      animation: fadeUp 1s ease forwards .4s;
+    }
+
+    #intro .intro-sub {
+      font-size: clamp(.95rem, 2.5vw, 1.2rem);
+      color: var(--rosa-deep);
+      letter-spacing: .06em;
+      margin-bottom: 1.8rem;
+      opacity: 0;
+      animation: fadeUp 1s ease forwards .8s;
+    }
+
+    #intro .intro-desc {
+      max-width: 520px;
+      font-size: 1rem;
+      line-height: 1.9;
+      color: #8a5a6e;
+      margin-bottom: 2.8rem;
+      opacity: 0;
+      animation: fadeUp 1s ease forwards 1.2s;
+    }
+
+    .btn-enter {
+      display: inline-flex;
+      align-items: center;
+      gap: .6rem;
+      padding: 16px 44px;
+      background: linear-gradient(135deg, var(--rosa), var(--rosa-deep));
+      color: white;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-style: italic;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 8px 28px var(--sombra);
+      transition: transform .3s, box-shadow .3s;
+      opacity: 0;
+      animation: fadeUp 1s ease forwards 1.6s;
+    }
+
+    .btn-enter:hover {
+      transform: translateY(-4px) scale(1.04);
+      box-shadow: 0 14px 36px rgba(232, 115, 155, .45);
+    }
+
+    #intro .capy-row {
+      display: flex;
+      gap: .5rem;
+      font-size: 1.8rem;
+      margin-top: 2.2rem;
+      opacity: 0;
+      animation: fadeUp 1s ease forwards 2s;
+    }
+
+    /* ============================================================
+       SECCIÓN 2 — MENÚ DE PREGUNTAS
+    ============================================================ */
+    #menu {
+      min-height: auto;
+      padding: 5rem 1.5rem 4rem;
+    }
+
+    .menu-title {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: clamp(1.8rem, 5vw, 3rem);
+      margin-bottom: .5rem;
+    }
+
+    .menu-sub {
+      color: var(--rosa-deep);
+      font-size: .95rem;
+      letter-spacing: .08em;
+      margin-bottom: 2.5rem;
+    }
+
+    .button-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      width: 100%;
+      max-width: 500px;
+    }
+
+    .question-btn {
+      display: flex;
+      align-items: center;
+      gap: .9rem;
+      padding: 18px 24px;
+      background: rgba(255, 255, 255, .85);
+      backdrop-filter: blur(10px);
+      border: 2px solid transparent;
+      border-radius: 18px;
+      cursor: pointer;
+      color: var(--cafe);
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      box-shadow: 0 4px 18px var(--sombra);
+      transition: transform .3s, box-shadow .3s, border-color .3s;
+      text-align: left;
+      width: 100%;
+    }
+
+    .question-btn:hover {
+      transform: translateY(-4px) scale(1.02);
+      box-shadow: 0 10px 28px rgba(232, 115, 155, .3);
+      border-color: var(--rosa);
+    }
+
+    .question-btn .btn-emoji {
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+
+    .question-btn .btn-text {
+      flex: 1;
+      line-height: 1.3;
+    }
+
+    .question-btn .btn-arrow {
+      color: var(--rosa);
+      font-size: 1.1rem;
+      transition: transform .3s;
+    }
+
+    .question-btn:hover .btn-arrow {
+      transform: translateX(5px);
+    }
+
+    /* ============================================================
+       SECCIONES DE RESPUESTA
+    ============================================================ */
+    .answer-section {
+      min-height: 100vh;
+    }
+
+    .content-card {
+      background: rgba(255, 255, 255, .88);
+      backdrop-filter: blur(14px);
+      border-radius: 28px;
+      padding: clamp(2rem, 5vw, 3.5rem);
+      max-width: 620px;
+      width: 100%;
+      box-shadow: 0 8px 40px rgba(232, 115, 155, .2);
+      border: 1.5px solid rgba(249, 168, 201, .4);
+      text-align: center;
+      opacity: 0;
+      transform: translateY(40px) scale(.97);
+      transition: opacity .8s cubic-bezier(.22, 1, .36, 1), transform .8s cubic-bezier(.22, 1, .36, 1);
+    }
+
+    .content-card.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .card-capy {
+      font-size: 3.5rem;
+      display: block;
+      margin-bottom: .5rem;
+      animation: floatBounce 3s ease-in-out infinite;
+    }
+
+    .card-number {
+      font-size: .75rem;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--rosa-deep);
+      margin-bottom: .8rem;
+    }
+
+    .card-question {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: clamp(1.4rem, 4vw, 2rem);
+      color: var(--cafe);
+      margin-bottom: 1.6rem;
+      line-height: 1.35;
+    }
+
+    .card-divider {
+      width: 60px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--rosa), var(--lila));
+      border-radius: 4px;
+      margin: 0 auto 1.8rem;
+    }
+
+    .card-answer {
+      font-size: 1.04rem;
+      line-height: 1.95;
+      color: #7a4f66;
+      margin-bottom: 2rem;
+    }
+
+    .card-answer em {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      color: var(--rosa-deep);
+    }
+
+    .card-nav {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .nav-dots {
+      display: flex;
+      gap: .5rem;
+    }
+
+    .nav-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--melocoton);
+      border: 2px solid var(--rosa);
+      cursor: pointer;
+      transition: background .3s, transform .3s;
+      display: inline-block;
+    }
+
+    .nav-dot.active,
+    .nav-dot:hover {
+      background: var(--rosa-deep);
+      transform: scale(1.35);
+    }
+
+    .nav-btns {
+      display: flex;
+      gap: .8rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      padding: 12px 28px;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      font-family: 'Playfair Display', serif;
+      font-size: .95rem;
+      font-style: italic;
+      transition: transform .3s, box-shadow .3s;
+    }
+
+    .nav-btn.secondary {
+      background: linear-gradient(135deg, var(--melocoton), var(--rosa));
+      color: var(--cafe);
+      box-shadow: 0 4px 14px var(--sombra);
+    }
+
+    .nav-btn.primary {
+      background: linear-gradient(135deg, var(--rosa), var(--rosa-deep));
+      color: white;
+      box-shadow: 0 4px 14px var(--sombra);
+    }
+
+    .nav-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 22px var(--sombra);
+    }
+
+    /* ============================================================
+       SECCIÓN FINAL
+    ============================================================ */
+    .finale-card {
+      background: rgba(255, 255, 255, .88);
+      backdrop-filter: blur(14px);
+      border-radius: 28px;
+      padding: clamp(2.5rem, 6vw, 4rem);
+      max-width: 600px;
+      width: 100%;
+      box-shadow: 0 8px 50px rgba(232, 115, 155, .25);
+      border: 2px solid rgba(249, 168, 201, .5);
+      text-align: center;
+      opacity: 0;
+      transform: translateY(40px) scale(.97);
+      transition: opacity .9s ease, transform .9s ease;
+    }
+
+    .finale-card.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .finale-capy-big {
+      font-size: 5rem;
+      display: block;
+      animation: floatBounce 2.5s ease-in-out infinite;
+      margin-bottom: .5rem;
+    }
+
+    .finale-title {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: clamp(1.6rem, 5vw, 2.5rem);
+      margin-bottom: 1.5rem;
+      line-height: 1.3;
+    }
+
+    .finale-divider {
+      width: 80px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--lila), var(--rosa-deep), var(--lila));
+      border-radius: 4px;
+      margin: 0 auto 1.8rem;
+    }
+
+    .finale-text {
+      font-size: 1.05rem;
+      line-height: 2;
+      color: #7a4f66;
+      margin-bottom: 2rem;
+    }
+
+    .finale-text em {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      color: var(--rosa-deep);
+    }
+
+    .finale-quote {
+      margin-top: 1.5rem;
+      padding: 1.3rem;
+      background: linear-gradient(135deg, #fff0f5, #ffe4ef);
+      border-radius: 16px;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.1rem;
+      color: var(--rosa-deep);
+      border: 1.5px dashed var(--rosa);
+    }
+
+    .finale-capy-pair {
+      font-size: 2.5rem;
+      margin-bottom: .6rem;
+      display: block;
+    }
+
+    .btn-top {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      margin-top: 2rem;
+      padding: 13px 32px;
+      background: linear-gradient(135deg, var(--melocoton), var(--rosa));
+      color: var(--cafe);
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1rem;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 4px 16px var(--sombra);
+      transition: transform .3s, box-shadow .3s;
+    }
+
+    .btn-top:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px var(--sombra);
+    }
+
+    /* ============================================================
+       MUSIC PLAYER
+    ============================================================ */
+    #music-player {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 999;
+      opacity: 0;
+      animation: mpSlideIn .7s cubic-bezier(.22, 1, .36, 1) forwards .8s;
+    }
+
+    @keyframes mpSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(30px) scale(.9);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    #mp-inner {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, .85);
+      backdrop-filter: blur(16px);
+      border: 1.5px solid rgba(249, 168, 201, .5);
+      border-radius: 60px;
+      padding: 10px 16px 10px 10px;
+      box-shadow: 0 8px 32px rgba(232, 115, 155, .25);
+      transition: box-shadow .3s, transform .3s;
+      min-width: 185px;
+      position: relative;
+    }
+
+    #mp-inner:hover {
+      box-shadow: 0 12px 40px rgba(232, 115, 155, .38);
+      transform: translateY(-2px);
+    }
+
+    #mp-capy {
+      font-size: 1.8rem;
+      flex-shrink: 0;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    #music-player.playing #mp-capy {
+      animation: capyDance .7s ease-in-out infinite alternate;
+    }
+
+    @keyframes capyDance {
+      from {
+        transform: rotate(-8deg) scale(1);
+      }
+
+      to {
+        transform: rotate(8deg) scale(1.12);
+      }
+    }
+
+    #mp-info {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+      overflow: hidden;
+    }
+
+    #mp-title {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: .78rem;
+      color: #6b3f5e;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 130px;
+    }
+
+    #mp-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 14px;
+      opacity: 0;
+      transition: opacity .3s;
+    }
+
+    #music-player.playing #mp-bars {
+      opacity: 1;
+    }
+
+    #mp-bars span {
+      display: block;
+      width: 3px;
+      background: linear-gradient(180deg, var(--rosa), var(--rosa-deep));
+      border-radius: 3px;
+      height: 4px;
+    }
+
+    #music-player.playing #mp-bars span:nth-child(1) {
+      animation: bar .8s ease-in-out infinite alternate;
+    }
+
+    #music-player.playing #mp-bars span:nth-child(2) {
+      animation: bar .6s ease-in-out infinite alternate .1s;
+    }
+
+    #music-player.playing #mp-bars span:nth-child(3) {
+      animation: bar 1s ease-in-out infinite alternate .2s;
+    }
+
+    #music-player.playing #mp-bars span:nth-child(4) {
+      animation: bar .7s ease-in-out infinite alternate .05s;
+    }
+
+    #music-player.playing #mp-bars span:nth-child(5) {
+      animation: bar .9s ease-in-out infinite alternate .15s;
+    }
+
+    @keyframes bar {
+      from {
+        height: 3px;
+      }
+
+      to {
+        height: 14px;
+      }
+    }
+
+    #mp-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: linear-gradient(135deg, var(--rosa), var(--rosa-deep));
+      color: white;
+      font-size: .9rem;
+      cursor: pointer;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 10px rgba(232, 115, 155, .4);
+      transition: transform .2s, box-shadow .2s;
+    }
+
+    #mp-btn:hover {
+      transform: scale(1.12);
+    }
+
+    #mp-btn:active {
+      transform: scale(.95);
+    }
+
+    #mp-inner::after {
+      content: attr(data-tip);
+      position: absolute;
+      bottom: calc(100% + 8px);
+      right: 0;
+      background: rgba(107, 63, 94, .85);
+      color: white;
+      font-size: .72rem;
+      padding: 5px 10px;
+      border-radius: 10px;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .3s;
+      font-family: 'Lato', sans-serif;
+    }
+
+    #mp-inner:hover::after {
+      opacity: 1;
+    }
+
+    /* Nuevo contenedor para los botones */
+    .mp-controls {
+      display: flex;
+      gap: 5px;
+      align-items: center;
+    }
+
+    #mp-prev,
+    #mp-next {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+      color: var(--rosa-deep);
+      transition: transform .2s;
+    }
+
+    #mp-prev:hover,
+    #mp-next:hover {
+      transform: scale(1.2);
+    }
+
+    #mp-prev:active,
+    #mp-next:active {
+      transform: scale(.9);
+    }
+
+    /* Ajuste del botón central (el de play/pause) */
+    #mp-btn {
+      width: 30px;
+      /* Un poco más pequeño para que quepa todo */
+      height: 30px;
+      font-size: 0.8rem;
+    }
+
+    /* ============================================================
+       CONFETTI
+    ============================================================ */
+    #confetti-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      overflow: hidden;
+    }
+
+    /* ============================================================
+       KEYFRAMES
+    ============================================================ */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes floatBounce {
+
+      0%,
+      100% {
+        transform: translateY(0) rotate(-3deg);
+      }
+
+      50% {
+        transform: translateY(-16px) rotate(3deg);
+      }
+    }
+
+    /* ============================================================
+       RESPONSIVE
+    ============================================================ */
+    @media (min-width: 600px) {
+      .button-grid {
+        grid-template-columns: 1fr 1fr;
+        max-width: 640px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      #music-player {
+        bottom: 16px;
+        right: 16px;
+      }
+
+      #mp-title {
+        max-width: 90px;
+        font-size: .72rem;
+      }
+
+      #mp-inner {
+        padding: 8px 12px 8px 8px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Canvas partículas -->
+  <canvas id="hearts-canvas"></canvas>
+  <div id="confetti-layer"></div>
+
+  <!-- ============================================================
+     SECCIÓN 1 — INTRO
+============================================================ -->
+  <section id="intro">
+    <div class="capybara-hero" id="hero-capy" aria-hidden="true">🐈</div>
+    <h1 class="intro-title">Oeeee cierto p<br />No se si fui tan claro pero bueno</h1>
+    <p class="intro-sub">Es tu semana de examenes y no quiero que sobrepienses ya tienes mucho
+      en que pensar xd</p>
+    <p class="intro-desc">
+      Quiero responder por que me gustas xd<br />
+      Decirlo sin mas como q suena raro asi que te voy a dar las razones p,<br />
+      <em style="font-family:'Playfair Display',serif;color:var(--rosa-deep)">Espero ya dejes de sobrepensar
+      </em><br /><br />
+      Espero esto sirva como distraccion un rato para tus sesiones de estudio, deja el tiktok. <br /><br />
+      <b style="color:var(--rosa-deep);font-size: 1.5rem">NO SOLO BAJES PULSA CADA BOTON :D </b>
+    </p>
+    <button class="btn-enter" onclick="goTo('menu')">
+      <span>Preguntas </span>
+      <span>💌</span>
+    </button>
+    <div class="capy-row" aria-hidden="true">🌸 🐈 💕 🐕 🌸</div>
+
+  </section>
+
+  <!-- ============================================================
+     SECCIÓN 2 — MENÚ
+============================================================ -->
+  <section id="menu">
+    <h2 class="menu-title">🐈 PREGUNTAAAAAAS</h2>
+    <p class="menu-sub">selecciona el primero</p>
+    <div class="button-grid">
+      <button class="question-btn" onclick="goTo('q1')">
+        <span class="btn-emoji">💖</span>
+        <span class="btn-text">¿Por qué te gusto?</span>
+        <span class="btn-arrow">→</span>
+      </button>
+      <button class="question-btn" onclick="goTo('q2')">
+        <span class="btn-emoji">⏳</span>
+        <span class="btn-text">¿Desde cuándo?</span>
+        <span class="btn-arrow">→</span>
+      </button>
+      <button class="question-btn" onclick="goTo('q3')">
+        <span class="btn-emoji">✨</span>
+        <span class="btn-text">¿Cuál fue tu primera impresión?</span>
+        <span class="btn-arrow">→</span>
+      </button>
+      <button class="question-btn" onclick="goTo('q4')">
+        <span class="btn-emoji">🌸</span>
+        <span class="btn-text">¿Cómo te diste cuenta?</span>
+        <span class="btn-arrow">→</span>
+      </button>
+      <button class="question-btn" onclick="goTo('q5')">
+        <span class="btn-emoji">🐈</span>
+        <span class="btn-text">¿Por qué yo?</span>
+        <span class="btn-arrow">→</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ============================================================
+     SECCIÓN 3 — PREGUNTA 1
+============================================================ -->
+  <section id="q1" class="answer-section">
+    <div class="content-card">
+      <span class="card-capy" aria-hidden="true">🐈💖</span>
+      <p class="card-number">Pregunta 01 de 05</p>
+      <h2 class="card-question">¿Por qué te gusto?</h2>
+      <div class="card-divider"></div>
+      <div class="card-answer">
+        <p>
+          Porque hay algo en ti que no encuentro en ningún otro lugar.<br /><br />
+          Es tu forma de <em>reírte</em>, esa que parece de brujita xd la vdd desde la primera vez
+          que la escuche me dio risa pero despues me dio ternura xd.
+          otra cosa por lo que me gustas es que te esfuerzas mucho en lo que quieres conseguir,
+          sabes muy bien lo que te hace flaquear pero aun asi sigues intentandolo, aun me falta mucho por conocerte
+          pero ahi te va todas las cosas por la que me gustas. <em>BUENO HASTA AHORA JEJE</em> <br /><br />
+          Me gustas porque eres auténtica, habladora, Sincera, te esfuerzas, tu minimo sentido del humor, tu forma de
+          pensar, tus descuidos, tu forma de expresarte, que te encante bailar, que te encante aprender cosas nuevas,
+          que te enojes cuando te molestan, que no te rindas facilmente, tu cabello cuando te estresas, que me cuentes
+          cada detalle de tu dia, aunque a veces se me olvide lo dije xd, no te dejas manipular por nadie, aun queda
+          muchas mas cosas que debo descubrir por mi parte pero hasta ahora esto es un poco de lo que me gusta de ti y
+          lo mucho que me interesas. <em>TAMBIEN POR QUE ERES BONITA PERO ESO YA LO SABIAS XDD</em><br><br>
+          bueno la verdad eres rara pero de esas raras que te hacen sonreir, <em>por ahora es un poco de lo que te puedo
+            contar falta mucho maaaass</em> 🐈🌸
+        </p>
+      </div>
+      <div class="card-nav">
+        <div class="nav-dots">
+          <span class="nav-dot active" onclick="goTo('q1')" title="1"></span>
+          <span class="nav-dot" onclick="goTo('q2')" title="2"></span>
+          <span class="nav-dot" onclick="goTo('q3')" title="3"></span>
+          <span class="nav-dot" onclick="goTo('q4')" title="4"></span>
+          <span class="nav-dot" onclick="goTo('q5')" title="5"></span>
+        </div>
+        <div class="nav-btns">
+          <button class="nav-btn secondary" onclick="goTo('menu')">← Volver</button>
+          <button class="nav-btn primary" onclick="goTo('q2')">Siguiente →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+     SECCIÓN 4 — PREGUNTA 2
+============================================================ -->
+  <section id="q2" class="answer-section">
+    <div class="content-card">
+      <span class="card-capy" aria-hidden="true">🐈⏳</span>
+      <p class="card-number">Pregunta 02 de 05</p>
+      <h2 class="card-question">¿Desde cuándo?</h2>
+      <div class="card-divider"></div>
+      <div class="card-answer">
+        <p>
+          Hay un momento exacto que recuerdo con claridad.<br /><br />
+          No fue un flechazo de película. Fue algo más lento,
+          más <em>suave</em>… como cuando el sol empieza a calentar
+          en la mañana y de repente te das cuenta de que ya tienes calor.<br /><br />
+          Fue desde aquella vez que escuche tu risa xd, creo que fue el primer dia que hablamos como que lo recuerdo me
+          dijiste que como amigo era buen sobrino xd osea no soy facil :D, pero como que IDK me diste curiosidad y
+          desde ahi me empece a fijar mas en ti. hasta que vi tu user en tiktok xd y dije por que no le escribo y bueno
+          aqui estamos xd 🌸🦫
+        </p>
+      </div>
+      <div class="card-nav">
+        <div class="nav-dots">
+          <span class="nav-dot" onclick="goTo('q1')"></span>
+          <span class="nav-dot active" onclick="goTo('q2')"></span>
+          <span class="nav-dot" onclick="goTo('q3')"></span>
+          <span class="nav-dot" onclick="goTo('q4')"></span>
+          <span class="nav-dot" onclick="goTo('q5')"></span>
+        </div>
+        <div class="nav-btns">
+          <button class="nav-btn secondary" onclick="goTo('q1')">← Anterior</button>
+          <button class="nav-btn primary" onclick="goTo('q3')">Siguiente →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+     SECCIÓN 5 — PREGUNTA 3
+============================================================ -->
+  <section id="q3" class="answer-section">
+    <div class="content-card">
+      <span class="card-capy" aria-hidden="true">🐈✨</span>
+      <p class="card-number">Pregunta 03 de 05</p>
+      <h2 class="card-question">¿Cuál fue tu primera impresión de mí?</h2>
+      <div class="card-divider"></div>
+      <div class="card-answer">
+        <p>
+          La primera vez que te vi pensé: <em>"esta persona tiene algo diferente."</em><br /><br />
+          No sé si fue tu energía, tu manera de hablar,
+          o simplemente lo senti en la pancita idk, <br /><br />
+          Pensé que eras de esas personas con las que quieres hablar horas y no te aburres. Y no me equivoqué para nada.
+          🐈💫
+        </p>
+      </div>
+      <div class="card-nav">
+        <div class="nav-dots">
+          <span class="nav-dot" onclick="goTo('q1')"></span>
+          <span class="nav-dot" onclick="goTo('q2')"></span>
+          <span class="nav-dot active" onclick="goTo('q3')"></span>
+          <span class="nav-dot" onclick="goTo('q4')"></span>
+          <span class="nav-dot" onclick="goTo('q5')"></span>
+        </div>
+        <div class="nav-btns">
+          <button class="nav-btn secondary" onclick="goTo('q2')">← Anterior</button>
+          <button class="nav-btn primary" onclick="goTo('q4')">Siguiente →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+     SECCIÓN 6 — PREGUNTA 4
+============================================================ -->
+  <section id="q4" class="answer-section">
+    <div class="content-card">
+      <span class="card-capy" aria-hidden="true">🐈🌸</span>
+      <p class="card-number">Pregunta 04 de 05</p>
+      <h2 class="card-question">¿Cómo te diste cuenta?</h2>
+      <div class="card-divider"></div>
+      <div class="card-answer">
+        <p>
+          Me di cuenta el día que pasé horas sin hacer nada
+          y de repente me encontré sonriendo solo de pensar en algo
+          que habías dicho.<br /><br />
+          Cuando me di cuenta de que <em>quería contarte todo</em>:
+          lo bueno, lo malo, las cosas raras y sin sentido.
+          Cuando me pareció natural imaginar un martes cualquiera contigo.<br /><br />
+          No fue una gran revelación. Fue simplemente entender
+          que sin que lo planeara, <em>ya me importabas mas que ayer y menos que mañana.</em> 🐈💗
+        </p>
+      </div>
+      <div class="card-nav">
+        <div class="nav-dots">
+          <span class="nav-dot" onclick="goTo('q1')"></span>
+          <span class="nav-dot" onclick="goTo('q2')"></span>
+          <span class="nav-dot" onclick="goTo('q3')"></span>
+          <span class="nav-dot active" onclick="goTo('q4')"></span>
+          <span class="nav-dot" onclick="goTo('q5')"></span>
+        </div>
+        <div class="nav-btns">
+          <button class="nav-btn secondary" onclick="goTo('q3')">← Anterior</button>
+          <button class="nav-btn primary" onclick="goTo('q5')">Última →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+     SECCIÓN 7 — PREGUNTA 5
+============================================================ -->
+  <section id="q5" class="answer-section">
+    <div class="content-card">
+      <span class="card-capy" aria-hidden="true">🐈💕✨</span>
+      <p class="card-number">Pregunta 05 de 05 — La última</p>
+      <h2 class="card-question">¿Por qué yo?</h2>
+      <div class="card-divider"></div>
+      <div class="card-answer">
+        <p>
+          Porque eres tu p falladita hermosa<br /><br />
+          No te contemplo como una suma de virtudes ni una lista de razones que puedan ordenarse en el papel, me
+          interesas, simplemente, por ser quien eres. me gusta conocer los desahogos de tus días, esas pequeñas fatigas
+          que te deja el estudio, los destellos de lo que te apasiona y aquello que turba tu paz. Quiero ser testigo de
+          cómo tu mirada recibe mis intentos de hacerte sonreír y, a su vez, que tú encuentres en mí un espejo donde
+          reconocerte. <br /><br />
+          Como el tiempo que compartimos es aún un libro apenas abierto, he decidido guardar la palabra 'me gustas' en
+          un lugar seguro, no pretendo presionarte, sino permitir que lo nuestro encuentre su propio cauce, libre de
+          expectativas. Aun siento lo mismo, pero elijo la paciencia. Me gustaría saber si, en este ritmo, también
+          encuentras un eco. <br /><br />
+          <em>Sé que aún nos falta mucho por conseguir</em>, tanto a ti como a mí, y que el destino es, por definición,
+          incierto. Pero si me lo permites, mi única aspiración es matizar tu vida con mi presencia, acompañando tu paso
+          sin intentar cambiar el paisaje que has construido. <br /><br />
+          escribirte fue la desicion mas facil que tome en mi vida y hasta ahora no me arrepiento de nada. <br /><br />
+          Y eso es más que suficiente. <em>Hasta ahora lo es.</em>
+        </p>
+      </div>
+      <div class="card-nav">
+        <div class="nav-dots">
+          <span class="nav-dot" onclick="goTo('q1')"></span>
+          <span class="nav-dot" onclick="goTo('q2')"></span>
+          <span class="nav-dot" onclick="goTo('q3')"></span>
+          <span class="nav-dot" onclick="goTo('q4')"></span>
+          <span class="nav-dot active" onclick="goTo('q5')"></span>
+        </div>
+        <div class="nav-btns">
+          <button class="nav-btn secondary" onclick="goTo('q4')">← Anterior</button>
+          <button class="nav-btn primary" onclick="goTo('final')">Ver el final ✨</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+     SECCIÓN 8 — FINAL
+============================================================ -->
+  <section id="final">
+    <div class="finale-card" id="finale-card">
+      <span class="finale-capy-big" aria-hidden="true">🐈</span>
+      <h2 class="finale-title">Y ahora que llegaste hasta acá…</h2>
+      <div class="finale-divider"></div>
+      <p class="finale-text">
+        ESTUDIAAAAAA 🦫 NO TE Distraigas! 🦫<br />
+        Me dio un poco de cringe escribirlo xd pero buenooo<br />
+        TE ODIO KEIKO!!!<br /><br />
+        <em>Att: Ahora si estudia crj</em>
+      </p>
+      <div class="finale-quote">
+        <span class="finale-capy-pair" aria-hidden="true"> 6 + 7 = sixseven</span>
+      </div>
+      <button class="btn-top" onclick="goTo('intro')">↑ Volver al inicio</button>
+    </div>
+  </section>
+
+  <audio id="bg-music" loop preload="auto"></audio>
+
+  <!-- ============================================================
+     MUSIC PLAYER FLOTANTE
+============================================================ -->
+  <div id="music-player">
+    <div id="mp-inner" data-tip="musiquita romántica 🎵">
+      <div id="mp-capy">🐈</div>
+      <div id="mp-info">
+        <span id="mp-title">♫ Selecciona canción</span>
+        <div id="mp-bars" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+      <div class="mp-controls">
+        <button id="mp-prev" aria-label="Anterior">⏮</button>
+        <button id="mp-btn" aria-label="Reproducir / Pausar">▶</button>
+        <button id="mp-next" aria-label="Siguiente">⏭</button>
+      </div>
+    </div>
+  </div>
+  <!-- ============================================================
+     JAVASCRIPT
+============================================================ -->
+  <script>
+    /* ---- Scroll helper ---- */
+    function goTo(id) {
+      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    /* ---- Click en capybara hero ---- */
+    document.getElementById('hero-capy').addEventListener('click', function () {
+      this.style.transition = 'transform .25s';
+      this.style.transform = 'scale(1.4) rotate(12deg)';
+      setTimeout(() => { this.style.transform = ''; }, 280);
+    });
+
+    /* ---- IntersectionObserver: revelar tarjetas al scrollear ---- */
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          if (e.target.id === 'finale-card') spawnConfetti();
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.content-card, .finale-card')
+      .forEach(c => observer.observe(c));
+
+    /* ---- Confetti en el final ---- */
+    let confettiFired = false;
+    function spawnConfetti() {
+      if (confettiFired) return;
+      confettiFired = true;
+      const layer = document.getElementById('confetti-layer');
+      const emojis = ['🦫', '💕', '💖', '🌸', '✨', '❤️', '🍓', '💗'];
+      const style = document.createElement('style');
+      style.textContent = '@keyframes cFall { to { transform: translateY(110vh) rotate(720deg); opacity:0; } }';
+      document.head.appendChild(style);
+      let n = 0;
+      function drop() {
+        if (n++ > 55) return;
+        const el = document.createElement('span');
+        const dur = (Math.random() * 2 + 2).toFixed(2);
+        el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        el.style.cssText = `position:absolute;top:-40px;left:${Math.random() * 100}vw;` +
+          `font-size:${(Math.random() * 16 + 13).toFixed(0)}px;` +
+          `animation:cFall ${dur}s linear forwards;opacity:${(Math.random() * .4 + .5).toFixed(2)}`;
+        layer.appendChild(el);
+        el.addEventListener('animationend', () => el.remove());
+        setTimeout(drop, Math.random() * 220 + 70);
+      }
+      setTimeout(drop, 400);
+    }
+
+    /* ---- Canvas: partículas flotantes ---- */
+    (function () {
+      const canvas = document.getElementById('hearts-canvas');
+      const ctx = canvas.getContext('2d');
+      const SYMS = ['❤️', '💕', '🦫', '💗', '🌸', '💖', '✨', '🍓'];
+      const COUNT = 26;
+      const parts = [];
+      let W, H;
+      const rand = (a, b) => Math.random() * (b - a) + a;
+      const resize = () => { W = canvas.width = innerWidth; H = canvas.height = innerHeight; };
+      const newP = () => ({
+        x: rand(0, W), y: rand(H + 20, H + 80),
+        size: rand(13, 28), speed: rand(.4, 1.1),
+        drift: rand(-.4, .4), opacity: rand(.35, .85),
+        symbol: SYMS[Math.floor(Math.random() * SYMS.length)],
+        wobble: rand(0, Math.PI * 2), wobbleSpeed: rand(.01, .03)
+      });
+      resize();
+      addEventListener('resize', resize);
+      for (let i = 0; i < COUNT; i++) { const p = newP(); p.y = rand(0, H); parts.push(p); }
+      (function loop() {
+        ctx.clearRect(0, 0, W, H);
+        parts.forEach((p, i) => {
+          p.wobble += p.wobbleSpeed; p.x += p.drift + Math.sin(p.wobble) * .5; p.y -= p.speed;
+          ctx.globalAlpha = p.opacity; ctx.font = `${p.size}px serif`; ctx.fillText(p.symbol, p.x, p.y);
+          if (p.y < -50) parts[i] = newP();
+        });
+        ctx.globalAlpha = 1; requestAnimationFrame(loop);
+      })();
+    })();
+
+    /* ---- Reproductor de música ---- */
+    (function () {
+      // 1. Configuración de tu Playlist
+      const playlist = [
+        { name: "Tear In My Heart", src: "twenty_one_pilots_tear_in_my_heart.mp3" },
+        { name: "The Shade", src: "the_shade.mp3" },
+        { name: "La que me gusta", src: "la_que_me_gusta.mp3" },
+        { name: "Staring", src: "staring.mp3" }
+      ];
+
+      let currentIdx = 0;
+      const audio = document.getElementById('bg-music');
+      const title = document.getElementById('mp-title');
+      const btn = document.getElementById('mp-btn');
+      const prevBtn = document.getElementById('mp-prev');
+      const nextBtn = document.getElementById('mp-next');
+      const player = document.getElementById('music-player');
+      const capy = document.getElementById('mp-capy');
+
+      // Función para cargar canción
+      function loadTrack(idx) {
+        audio.src = playlist[idx].src;
+        title.textContent = '♫ ' + playlist[idx].name;
+        audio.load();
+      }
+
+      // Funciones de control
+      function togglePlay() {
+        if (audio.paused) {
+          audio.play();
+          btn.textContent = '❚❚';
+          player.classList.add('playing');
+        } else {
+          audio.pause();
+          btn.textContent = '▶';
+          player.classList.remove('playing');
+        }
+      }
+
+      function nextTrack() {
+        currentIdx = (currentIdx + 1) % playlist.length;
+        loadTrack(currentIdx);
+
+        // El play() devuelve una promesa. Si falla, lo logueamos.
+        audio.play().then(() => {
+          player.classList.add('playing');
+          btn.textContent = '❚❚';
+          console.log("Reproduciendo:", playlist[currentIdx].name);
+        }).catch(error => {
+          console.error("Error al reproducir automáticamente:", error);
+          // Si falla, forzamos el estado de pausa en la UI para que el usuario sepa que debe dar click
+          btn.textContent = '▶';
+          player.classList.remove('playing');
+        });
+      }
+
+      function prevTrack() {
+        currentIdx = (currentIdx - 1 + playlist.length) % playlist.length;
+        loadTrack(currentIdx);
+        audio.play();
+        player.classList.add('playing');
+        btn.textContent = '❚❚';
+      }
+
+      // Eventos
+      btn.addEventListener('click', togglePlay);
+      capy.addEventListener('click', togglePlay); // El capybara también pausa/play
+      nextBtn.addEventListener('click', nextTrack);
+      prevBtn.addEventListener('click', prevTrack);
+
+      // Auto-reproducir siguiente cuando termina
+      audio.addEventListener('ended', nextTrack);
+
+      // Inicializar
+      loadTrack(0);
+    })();
+  </script>
+
+</body>
+
+</html>

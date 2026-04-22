@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>¿Desde cuándo? ⏳</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⏳</text></svg>" />
+</head>
+
+<body>
+
+  <canvas id="hearts-canvas"></canvas>
+
+  <div class="question-wrapper">
+    <div class="content-card">
+
+      <span class="card-capy" aria-hidden="true">🦫⏳</span>
+      <p class="card-number">Pregunta 02 de 05</p>
+      <h2 class="card-question">¿Desde cuándo?</h2>
+      <div class="card-divider"></div>
+
+      <!-- La respuesta — ¡personaliza este texto! -->
+      <div class="card-answer">
+        <p>
+          Hay un momento exacto que recuerdo con claridad.<br /><br />
+          No fue un flechazo de película. Fue algo más lento,
+          más <em>suave</em>… como cuando el sol empieza a calentar
+          en la mañana y de repente te das cuenta de que ya tienes calor.<br /><br />
+          Fue desde aquella vez que [escribe aquí ese momento especial],
+          y desde entonces algo cambió en mí.
+          Sin que me lo pidieran, <em>empecé a buscarte entre la gente</em>. 🌸🦫
+        </p>
+      </div>
+
+      <div style="display:flex; flex-direction:column; align-items:center; gap:1rem;">
+        <a href="index.html" class="back-btn">← Volver al inicio</a>
+        <nav class="nav-dots" aria-label="Navegar entre preguntas">
+          <a href="pregunta1.html" class="nav-dot" title="Pregunta 1"></a>
+          <a href="pregunta2.html" class="nav-dot active" title="Pregunta 2"></a>
+          <a href="pregunta3.html" class="nav-dot" title="Pregunta 3"></a>
+          <a href="pregunta4.html" class="nav-dot" title="Pregunta 4"></a>
+          <a href="pregunta5.html" class="nav-dot" title="Pregunta 5"></a>
+        </nav>
+        <a href="pregunta3.html" class="back-btn"
+          style="background:linear-gradient(135deg,#f9a8c9,#e8739b);color:white;">
+          Siguiente →
+        </a>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="hearts.js"></script>
+
+  <script src="music.js"></script>
+</body>
+
+</html>

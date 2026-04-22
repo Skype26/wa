@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Primera impresión ✨</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✨</text></svg>" />
+</head>
+
+<body>
+
+  <canvas id="hearts-canvas"></canvas>
+
+  <div class="question-wrapper">
+    <div class="content-card">
+
+      <span class="card-capy" aria-hidden="true">🦫✨</span>
+      <p class="card-number">Pregunta 03 de 05</p>
+      <h2 class="card-question">¿Cuál fue tu primera impresión de mí?</h2>
+      <div class="card-divider"></div>
+
+      <!-- La respuesta — ¡personaliza este texto! -->
+      <div class="card-answer">
+        <p>
+          La primera vez que te vi pensé: <em>"esta persona tiene algo diferente."</em><br /><br />
+          No sé si fue tu energía, tu manera de hablar,
+          o simplemente cómo estabas ahí parada/o sin pedirle atención
+          a nadie… y aun así toda la atención llegaba sola.<br /><br />
+          Pensé que eras de esas personas con las que querés
+          quedarte hablando horas. Y no me equivoqué para nada. 🦫💫
+        </p>
+      </div>
+
+      <div style="display:flex; flex-direction:column; align-items:center; gap:1rem;">
+        <a href="index.html" class="back-btn">← Volver al inicio</a>
+        <nav class="nav-dots" aria-label="Navegar entre preguntas">
+          <a href="pregunta1.html" class="nav-dot" title="Pregunta 1"></a>
+          <a href="pregunta2.html" class="nav-dot" title="Pregunta 2"></a>
+          <a href="pregunta3.html" class="nav-dot active" title="Pregunta 3"></a>
+          <a href="pregunta4.html" class="nav-dot" title="Pregunta 4"></a>
+          <a href="pregunta5.html" class="nav-dot" title="Pregunta 5"></a>
+        </nav>
+        <a href="pregunta4.html" class="back-btn"
+          style="background:linear-gradient(135deg,#f9a8c9,#e8739b);color:white;">
+          Siguiente →
+        </a>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="hearts.js"></script>
+
+  <script src="music.js"></script>
+</body>
+
+</html>

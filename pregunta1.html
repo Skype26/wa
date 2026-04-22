@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>¿Por qué te gusto? 💖</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💖</text></svg>" />
+</head>
+
+<body>
+
+  <canvas id="hearts-canvas"></canvas>
+
+  <div class="question-wrapper">
+    <div class="content-card">
+
+      <!-- Capybara decorativo -->
+      <span class="card-capy" aria-hidden="true">🦫💖</span>
+
+      <!-- Número de pregunta -->
+      <p class="card-number">Pregunta 01 de 05</p>
+
+      <!-- La pregunta -->
+      <h2 class="card-question">¿Por qué te gusto?</h2>
+      <div class="card-divider"></div>
+
+      <!-- La respuesta — ¡personaliza este texto! -->
+      <div class="card-answer">
+        <p>
+          Porque hay algo en ti que no encuentro en ningún otro lugar.<br /><br />
+          Es tu forma de <em>reírte</em>, esa que arruga un poquito tu nariz
+          y hace que todo a tu alrededor se ilumine sin que te des cuenta.
+          Es cómo escuchas de verdad cuando alguien habla, como si sus palabras
+          importaran de verdad.<br /><br />
+          Me gustas porque eres auténtica. Sin filtros, sin poses.
+          Y eso, en este mundo, es la cosa <em>más rara y más valiosa</em>
+          que existe. 🦫🌸
+        </p>
+      </div>
+
+      <!-- Navegación -->
+      <div style="display:flex; flex-direction:column; align-items:center; gap:1rem;">
+        <a href="index.html" class="back-btn">← Volver al inicio</a>
+
+        <!-- Puntos de navegación entre preguntas -->
+        <nav class="nav-dots" aria-label="Navegar entre preguntas">
+          <a href="pregunta1.html" class="nav-dot active" title="Pregunta 1"></a>
+          <a href="pregunta2.html" class="nav-dot" title="Pregunta 2"></a>
+          <a href="pregunta3.html" class="nav-dot" title="Pregunta 3"></a>
+          <a href="pregunta4.html" class="nav-dot" title="Pregunta 4"></a>
+          <a href="pregunta5.html" class="nav-dot" title="Pregunta 5"></a>
+        </nav>
+
+        <a href="pregunta2.html" class="back-btn"
+          style="background:linear-gradient(135deg,#f9a8c9,#e8739b);color:white;">
+          Siguiente →
+        </a>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="hearts.js"></script>
+
+  <script src="music.js"></script>
+</body>
+
+</html>

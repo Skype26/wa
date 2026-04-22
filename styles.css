@@ -1,0 +1,462 @@
+/* ============================================
+   ROMANTIC CAPYBARA LOVE PAGE - STYLES.CSS
+   Paleta: rosa suave, crema, melocotón, lila
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Lato:wght@300;400&display=swap');
+
+/* ---- Variables globales ---- */
+:root {
+  --rosa: #f9a8c9;
+  --rosa-deep: #e8739b;
+  --crema: #fff5f7;
+  --melocoton: #ffd6d6;
+  --lila: #d4a5c9;
+  --cafe: #6b3f5e;
+  --blanco: #ffffff;
+  --sombra: rgba(232, 115, 155, 0.18);
+  --grad: linear-gradient(135deg, #ffeaf0 0%, #ffd6e7 40%, #f9c6e0 100%);
+}
+
+/* ---- Reset & base ---- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--grad);
+  background-attachment: fixed;
+  font-family: 'Lato', sans-serif;
+  font-weight: 300;
+  color: var(--cafe);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ---- Corazones flotantes (canvas overlay) ---- */
+#hearts-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ============================
+   PÁGINA DE INTRO (intro.html)
+   ============================ */
+
+.intro-wrapper {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  text-align: center;
+  padding: 2rem;
+}
+
+.capybara-hero {
+  font-size: clamp(5rem, 15vw, 9rem);
+  animation: floatBounce 3s ease-in-out infinite;
+  filter: drop-shadow(0 8px 20px rgba(232, 115, 155, 0.35));
+  margin-bottom: 1rem;
+}
+
+@keyframes floatBounce {
+
+  0%,
+  100% {
+    transform: translateY(0) rotate(-3deg);
+  }
+
+  50% {
+    transform: translateY(-18px) rotate(3deg);
+  }
+}
+
+.intro-title {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: clamp(2rem, 6vw, 4rem);
+  color: var(--cafe);
+  line-height: 1.2;
+  margin-bottom: 0.8rem;
+  opacity: 0;
+  animation: fadeSlideUp 1s ease forwards 0.4s;
+}
+
+.intro-subtitle {
+  font-size: clamp(1rem, 2.5vw, 1.3rem);
+  color: var(--rosa-deep);
+  letter-spacing: 0.05em;
+  margin-bottom: 2.5rem;
+  opacity: 0;
+  animation: fadeSlideUp 1s ease forwards 0.8s;
+}
+
+.intro-desc {
+  max-width: 520px;
+  font-size: 1rem;
+  line-height: 1.8;
+  color: #8a5a6e;
+  margin-bottom: 3rem;
+  opacity: 0;
+  animation: fadeSlideUp 1s ease forwards 1.2s;
+}
+
+.btn-enter {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 16px 44px;
+  background: linear-gradient(135deg, var(--rosa) 0%, var(--rosa-deep) 100%);
+  color: white;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.15rem;
+  font-style: italic;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  text-decoration: none;
+  box-shadow: 0 8px 28px var(--sombra);
+  transition: transform 0.3s, box-shadow 0.3s;
+  opacity: 0;
+  animation: fadeSlideUp 1s ease forwards 1.6s;
+}
+
+.btn-enter:hover {
+  transform: translateY(-4px) scale(1.04);
+  box-shadow: 0 14px 36px rgba(232, 115, 155, 0.45);
+}
+
+.btn-musica {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 2.5rem;
+  margin-left: 2.5rem;
+  padding: 16px 44px;
+  background: transparent;
+  color: var(--rosa);
+  font-family: 'Playfair Display', serif;
+  font-size: 1.15rem;
+  font-style: italic;
+  border: 2px solid var(--rosa);
+  border-radius: 50px;
+  cursor: pointer;
+  text-decoration: none;
+  box-shadow: 0 8px 28px var(--sombra);
+  transition: transform 0.3s, box-shadow 0.3s;
+  opacity: 0;
+  animation: fadeSlideUp 1s ease forwards 1.6s;
+}
+
+.btn-activar:hover {
+  transform: translateY(-4px) scale(1.04);
+  box-shadow: 0 14px 36px rgba(232, 115, 155, 0.45);
+}
+
+.capy-row {
+  display: flex;
+  gap: 0.5rem;
+  font-size: 1.8rem;
+  margin-top: 2.5rem;
+  opacity: 0;
+  animation: fadeSlideUp 1s ease forwards 2s;
+}
+
+/* ============================
+   LANDING PRINCIPAL (index.html)
+   ============================ */
+
+.main-wrapper {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 3rem 1.5rem;
+  text-align: center;
+}
+
+.main-title {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: clamp(1.8rem, 5vw, 3.2rem);
+  color: var(--cafe);
+  margin-bottom: 0.5rem;
+  animation: fadeSlideUp 0.9s ease forwards;
+}
+
+.main-sub {
+  color: var(--rosa-deep);
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+  margin-bottom: 2.8rem;
+  animation: fadeSlideUp 0.9s ease forwards 0.3s;
+  opacity: 0;
+}
+
+.capy-icon {
+  font-size: 2rem;
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: 0.3rem;
+}
+
+/* Grid de botones */
+.button-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.1rem;
+  width: 100%;
+  max-width: 480px;
+  animation: fadeSlideUp 0.9s ease forwards 0.6s;
+  opacity: 0;
+}
+
+.question-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 18px 28px;
+  background: var(--blanco);
+  border: 2px solid transparent;
+  border-radius: 18px;
+  cursor: pointer;
+  text-decoration: none;
+  color: var(--cafe);
+  font-family: 'Playfair Display', serif;
+  font-size: 1.05rem;
+  box-shadow: 0 4px 18px var(--sombra);
+  transition: transform 0.3s, box-shadow 0.3s, background 0.3s, border-color 0.3s;
+  text-align: left;
+  position: relative;
+  overflow: hidden;
+}
+
+.question-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #fff5f7, #ffedf4);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.question-btn:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 10px 30px rgba(232, 115, 155, 0.3);
+  border-color: var(--rosa);
+}
+
+.question-btn:hover::before {
+  opacity: 1;
+}
+
+.question-btn .btn-emoji {
+  font-size: 1.6rem;
+  flex-shrink: 0;
+  z-index: 1;
+}
+
+.question-btn .btn-text {
+  z-index: 1;
+  line-height: 1.3;
+}
+
+.question-btn .btn-arrow {
+  margin-left: auto;
+  color: var(--rosa);
+  font-size: 1.2rem;
+  z-index: 1;
+  transition: transform 0.3s;
+}
+
+.question-btn:hover .btn-arrow {
+  transform: translateX(5px);
+}
+
+.footer-capy {
+  margin-top: 2.5rem;
+  font-size: 1.6rem;
+  opacity: 0;
+  animation: fadeSlideUp 0.9s ease forwards 1.2s;
+}
+
+/* ============================
+   PÁGINAS DE PREGUNTAS
+   ============================ */
+
+.question-wrapper {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 2.5rem 1.5rem;
+}
+
+.content-card {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(12px);
+  border-radius: 28px;
+  padding: clamp(2rem, 5vw, 3.5rem);
+  max-width: 620px;
+  width: 100%;
+  box-shadow: 0 8px 40px rgba(232, 115, 155, 0.2);
+  border: 1.5px solid rgba(249, 168, 201, 0.4);
+  animation: cardEntrance 0.9s cubic-bezier(.22, 1, .36, 1) forwards;
+  text-align: center;
+}
+
+@keyframes cardEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.card-capy {
+  font-size: 4rem;
+  display: block;
+  margin-bottom: 0.5rem;
+  animation: floatBounce 3s ease-in-out infinite;
+}
+
+.card-number {
+  font-size: 0.8rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--rosa-deep);
+  margin-bottom: 0.8rem;
+}
+
+.card-question {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: clamp(1.4rem, 4vw, 2rem);
+  color: var(--cafe);
+  margin-bottom: 1.8rem;
+  line-height: 1.35;
+}
+
+.card-divider {
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--rosa), var(--lila));
+  border-radius: 4px;
+  margin: 0 auto 1.8rem;
+}
+
+.card-answer {
+  font-size: 1.05rem;
+  line-height: 1.9;
+  color: #7a4f66;
+  margin-bottom: 2.2rem;
+}
+
+.card-answer em {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  color: var(--rosa-deep);
+}
+
+/* Botón volver */
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 13px 32px;
+  background: linear-gradient(135deg, var(--melocoton), var(--rosa));
+  color: var(--cafe);
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem;
+  font-style: italic;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  text-decoration: none;
+  box-shadow: 0 4px 16px var(--sombra);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.back-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px var(--sombra);
+}
+
+/* Nav dots (puntos de navegación entre preguntas) */
+.nav-dots {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+  margin-top: 1.6rem;
+}
+
+.nav-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--melocoton);
+  border: 2px solid var(--rosa);
+  cursor: pointer;
+  transition: background 0.3s, transform 0.3s;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.nav-dot.active,
+.nav-dot:hover {
+  background: var(--rosa-deep);
+  transform: scale(1.3);
+}
+
+/* ---- Animaciones generales ---- */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---- Responsive ---- */
+@media (min-width: 600px) {
+  .button-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 900px) {
+  .button-grid {
+    grid-template-columns: 1fr 1fr;
+    max-width: 700px;
+  }
+}

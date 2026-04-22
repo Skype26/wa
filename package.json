@@ -1,0 +1,16 @@
+{
+    "scripts": {
+        "start": "live-server"
+    },
+    "devDependencies": {
+        "live-server": "^1.2.2"
+    },
+    "name": "why",
+    "version": "1.0.0",
+    "description": "",
+    "main": "hearts.js",
+    "keywords": [],
+    "author": "",
+    "license": "ISC",
+    "type": "commonjs"
+}
